@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "language": "x-test",
+  "strings": {
+    "Open": "Aç",
+    "open": "lowercase",
+    "Open#menu": "Menüyü aç",
+    "Read {0}: {1, number}": "{1, number} {0}",
+    "Count {0, number}": "BAD {0}",
+    "Value {0}": "WRONG {1}",
+    "Share {0, number}": "{0, number, percent}",
+    "Broken {0}": "{0",
+    "{0} + {1}": "{1} et {0}",
+    "Dropped {0} and {1}": "only {1}",
+    "{0, plural, one {# file} other {# files}}": "{0, plural, one {ONE #} other {OTHER #}}",
+    "Quoted '{0}' {0}": "'{0}' X {0}",
+    "Empty": "",
+    "Nul": "\u0000hidden"
+  }
+}

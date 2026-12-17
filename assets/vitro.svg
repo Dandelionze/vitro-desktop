@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 588" width="1024" height="1024">
+  <title>Vitro Desktop</title>
+  <defs>
+    <clipPath id="tile">
+      <path d="M196 0H392C455 0 488 3 519 20C540 31 557 48 568 69C585 100 588 133 588 196V392C588 455 585 488 568 519C557 540 540 557 519 568C488 585 455 588 392 588H196C133 588 100 585 69 568C48 557 31 540 20 519C3 488 0 455 0 392V196C0 133 3 100 20 69C31 48 48 31 69 20C100 3 133 0 196 0Z"/>
+    </clipPath>
+    <radialGradient id="ivory">
+      <stop stop-color="#fff9f1"/>
+      <stop offset="1" stop-color="#fff0dd"/>
+    </radialGradient>
+    <linearGradient id="coral" x1=".12" y1=".1" x2=".75" y2=".82">
+      <stop stop-color="#ffae0c"/>
+      <stop offset=".44" stop-color="#ff7040"/>
+      <stop offset=".8" stop-color="#ff4053"/>
+      <stop offset="1" stop-color="#f52262"/>
+    </linearGradient>
+    <linearGradient id="orchid" x1=".53" y1=".05" x2=".91" y2="1">
+      <stop stop-color="#ff469c"/>
+      <stop offset=".28" stop-color="#e03bd5"/>
+      <stop offset=".64" stop-color="#a719f5"/>
+      <stop offset="1" stop-color="#7800fc"/>
+    </linearGradient>
+    <linearGradient id="lagoon" x1=".03" y1=".43" x2=".8" y2=".76">
+      <stop stop-color="#57efd0"/>
+      <stop offset=".62" stop-color="#01ccdf"/>
+      <stop offset="1" stop-color="#00acc9"/>
+    </linearGradient>
+    <linearGradient id="iris" x1=".25" y1=".02" x2=".8" y2=".94">
+      <stop stop-color="#6b03ee"/>
+      <stop offset=".46" stop-color="#4843fb"/>
+      <stop offset="1" stop-color="#00a1ff"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#ivory)" d="M0 0H588V588H0Z"/>
+    <path fill="url(#coral)" d="M0 0H294C354 40 353 133 324 196C281 292 204 279 99 303C56 314 25 328 0 353Z"/>
+    <path fill="url(#orchid)" d="M588 95C551 16 442 4 392 73C360 117 347 150 326 199C290 283 351 315 439 351C497 373 557 391 588 421Z"/>
+    <path fill="url(#lagoon)" d="M0 348C54 302 146 288 211 305C280 323 265 369 230 444C198 509 181 582 116 588H0Z"/>
+    <path fill="url(#iris)" d="M262 588C195 577 196 515 229 444C269 359 312 309 430 348C488 367 558 386 588 416V588Z"/>
+  </g>
+</svg>

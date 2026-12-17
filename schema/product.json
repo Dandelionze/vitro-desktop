@@ -1,0 +1,13 @@
+{
+  "company": "shiyi studio",
+  "publisher": "shiyi0x7f",
+  "author": "拾壹0x7f",
+  "productName": "Vitro",
+  "displayName": "Vitro Desktop",
+  "appId": "shiyi0x7f.Vitro.Desktop",
+  "installerId": "VitroDesktop",
+  "coreExecutable": "Vitro.exe",
+  "settingsExecutable": "Vitro.Settings.exe",
+  "dataDirectory": "Vitro",
+  "ipcPrefix": "shiyi0x7f.Vitro"
+}

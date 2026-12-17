@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="Product.g.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Vitro.Settings</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <!-- Unpackaged and self-contained: runs from a plain folder, no runtime install. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Needed for `dotnet publish` to include the compiled XAML (.xbf) and resources.pri. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+    <!-- CsWinRT generates the marshalling for collections bound to XAML (CsWinRT1030). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <VitroDevelopment Condition="'$(VitroDevelopment)' == '' and '$(Configuration)' == 'Release'">false</VitroDevelopment>
+    <VitroDevelopment Condition="'$(VitroDevelopment)' == ''">true</VitroDevelopment>
+    <DefineConstants Condition="'$(VitroDevelopment)' == 'true'">$(DefineConstants);VITRO_DEVELOPMENT</DefineConstants>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\vitro.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <AssemblyTitle>Vitro Settings</AssemblyTitle>
+    <Copyright>Copyright (c) 2026 $(Authors) (GNU AGPL-3.0 / Commercial License)</Copyright>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\tools\Update.ps1" Link="Update.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Loc.F: ICU MessageFormat messages, the syntax the core formats with Windows' icu.dll. -->
+    <PackageReference Include="MessageFormat" Version="8.0.0" />
+    <!-- WinUI component only: the metapackage would also ship AI/ML/Search/Widgets
+         (onnxruntime, DirectML, ...) in a self-contained build. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.4" />
+    <!-- Device-independent paths clip the platform acrylic without replacing its material. -->
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+    <!-- settings.log (AppLog.cs), in the core's line format. -->
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\assets\vitro.ico" Link="Assets\vitro.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\vitro-256.png" Link="Assets\vitro-256.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\profiles\*.svg;..\..\assets\profiles\douyin.png;..\..\assets\profiles\rednote.jpg;..\..\assets\profiles\wechat-mp.jpg"
+             Link="Assets\Profiles\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The Stage Manager page's windows and icons (drawn by the export-stage-art option of a development build). -->
+    <!-- The icons of the apps the notification sources and the players lists name (assets/apps/README.md). -->
+    <Content Include="..\..\assets\accounts\*.png" Link="Assets\Accounts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\drives\*.png;..\..\assets\drives\*.ico" Link="Assets\Drives\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\apps\*.png" Link="Assets\Apps\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\stage\*.png" Link="Assets\Stage\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\backgrounds\*.jpg;..\..\assets\backgrounds\README.md" Link="Assets\Backgrounds\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The interface face (D40); the core reads it from here too (Settings\Fonts). -->
+    <Content Include="..\..\assets\fonts\*.otf;..\..\assets\fonts\README.md" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

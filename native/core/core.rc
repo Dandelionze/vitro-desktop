@@ -1,0 +1,34 @@
+#include <winres.h>
+#include "resource.h"
+#pragma code_page(65001)
+#include "product.g.rcinc"
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+IDI_VITRO ICON "../../assets/vitro.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,1,0,0
+ PRODUCTVERSION 0,1,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", VITRO_COMPANY
+            VALUE "FileDescription", VITRO_DISPLAYNAME
+            VALUE "FileVersion", "0.1.0"
+            VALUE "InternalName", VITRO_PRODUCTNAME
+            VALUE "LegalCopyright", "Copyright (c) 2026 拾壹0x7f (GNU AGPL-3.0 / Commercial License)"
+            VALUE "OriginalFilename", VITRO_COREEXECUTABLE
+            VALUE "ProductName", VITRO_DISPLAYNAME
+            VALUE "ProductVersion", "0.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

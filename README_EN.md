@@ -1,0 +1,306 @@
+<p align="center">
+  <a href="assets/vitro.svg"><img src="assets/vitro-256.png" alt="Vitro Desktop" width="112"></a>
+</p>
+
+<h1 align="center">Vitro Desktop</h1>
+
+<p align="center">
+  <b>A floating taskbar, desktop widgets and the AI Account Book</b><br>
+  See remaining Claude and Codex quotas and reset times on your Windows desktop.<br>
+  Turn the taskbar, menu bar, widgets and Stage Manager on or off independently.
+</p>
+
+<p align="center">
+  <a href="#ai-account-book"><b>AI Account Book</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="ACKNOWLEDGMENTS.md"><b>Credits</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#features"><b>Features</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#getting-started"><b>Getting started</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.md"><b>简体中文</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/shiyi-0x7f/vitro-desktop/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/shiyi-0x7f/vitro-desktop/build.yml?branch=main&style=flat-square&label=build&labelColor=1d1d1f" alt="build"></a>
+  <img src="https://img.shields.io/badge/Windows-11-3a3a3c?style=flat-square&labelColor=1d1d1f" alt="Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/shiyi-0x7f/vitro-desktop?style=flat-square&labelColor=1d1d1f&color=3a3a3c" alt="license"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/readme/vitro-settings.png" alt="Vitro Desktop settings with a floating taskbar preview and glass presets" width="100%">
+</p>
+
+## More than a desktop theme
+
+The Windows desktop is several generations of design stacked on top of each other: the taskbar, the tray, the start menu, notifications and quick settings each have their own corners, type sizes and animations. Vitro redoes the layer you look at every day without changing how you use Windows.
+
+- **Same habits**: pinning apps, switching windows, right-click menus and dropping a file on an app's icon to open it all work as before.
+- **One glass**: the bar, panels, menus, notifications and widgets share one material that shows the desktop behind it in real time.
+- **One design language**: corners, spacing, type and motion follow one set of rules, and the same control feels the same wherever it appears.
+- **Four independent modules**: the taskbar, the menu bar, desktop widgets and Stage Manager turn on and off on their own. Use just one if you like.
+- **Multilingual interface**: choose 简体中文, English, or Follow Windows under System → Language; the bar, panels, menus, notifications, widgets and settings switch together. Strings live under `locales/`, one JSON file per language; an untranslated key falls back to English.
+- **Clean**: no code injected into system processes, no changes to system files and no search service installed. When you quit, Windows’ taskbar comes back.
+
+## Features
+
+### Liquid and frosted
+
+<p align="center">
+  <img src="docs/images/readme/material.jpg" alt="Liquid on the left, frosted on the right" width="100%">
+</p>
+
+The glass bends what is behind it, with a touch of highlight and dispersion at the edge. Liquid (left) is the clearer one, frosted (right) the calmer one; transparency, blur and refraction can be tuned in the settings. Text on the glass switches between dark and light with the brightness behind it.
+
+**Each surface on its own**: on the Material page in Settings, the taskbar, start menu, Launchpad, Spotlight and desktop widgets each have a "Use the global material" switch. Turn it off and that surface gets a material of its own: preset, transparency, blur, refraction, edge, dispersion, highlight, shadow and tint, starting from the global one, with the preview showing that surface. A clear liquid taskbar with a calmer frosted Launchpad and widgets, for instance. The popups (notifications, control centre, tray, calendar and menus) always use the global material.
+
+### Taskbar
+
+<p align="center">
+  <img src="docs/images/readme/vitro-taskbar.png" alt="Taskbar preview with the Vitro icon and options for pinned apps and effects" width="100%">
+</p>
+
+- A floating capsule of glass at the bottom of the screen. Icons swell like a wave under the pointer; rest for a moment and the app's name appears.
+- Start, Launchpad and Spotlight at the left; File Stacks, the tray, the input method, the status ring, now playing, the clock and notifications at the right, each of which can be turned off in Settings. An app with unread messages carries a red count, and its plate lights up when it needs you.
+- Rest on an open app to see a live preview of each of its windows, and switch to or close one from there.
+- Right-click an icon for the app's own jump list, as on the Windows taskbar: pinned and recent files, folders and workspaces, and the app's tasks (a browser's new or private window), plus run as administrator and properties. The settings can turn it off for the plain menu.
+- Drag pinned apps to reorder them. When the app in front goes full screen or maximised, the bar steps aside (or keep it up, or always hidden). While a game, video or anything else fills the whole screen, the pointer at the bottom edge does not bring the bar up, just like the Windows taskbar, so a full-screen game is never pushed back to the desktop. Optionally, Win + 1…9 open the bar's apps.
+- Multiple displays: dwell at the bottom edge of another monitor to summon the dock, or pin it to the primary display, a chosen display, or all displays. Under Displays in Settings, choose whether taskbar apps appear on all displays, the primary display plus the window's display, or only the window's display, and tune the cross-display dwell time.
+- Widgets and Stage Manager can each target a chosen display; if that display disconnects, they fall back to the primary display and return automatically when it reconnects.
+- Turn on the genie effect and a minimized window pours into its icon on the bar, bending as it goes, as on macOS; restored from the bar, it pours back out the same way.
+
+### Menu bar
+
+<p align="center">
+  <img src="docs/images/readme/vitro-menu-bar.png" alt="Menu bar settings with separate islands for apps and status items" width="100%">
+</p>
+
+As on macOS, a menu bar runs along the top of the screen; turn it on under Menu bar in Settings. Like the system taskbar it keeps its strip of the screen, so maximized windows end below it; it steps aside while a full-screen app is in front and slides back when the pointer reaches the top edge. With several displays the menu bar follows the taskbar: every display the taskbar is on has its own, and a panel opens below the one clicked.
+
+- **Left**: Vitro opens Vitro's settings, Settings opens Windows Settings, Files opens a new File Explorer window.
+- **Right**: weather, Bluetooth, battery and network are always there; the tray, input method, Spotlight, control centre, now playing and clock are turned on under "Show on the menu bar" on their own pages. Wi‑Fi and Bluetooth open their own page of the control centre, the control centre opens all of it, the magnifier opens [Spotlight](#spotlight), the bars open the now playing card, the clock opens the calendar and the weather opens a weather page (now, the next hours and the next days, with Windows Weather a click away at its foot); the battery only shows its charge.
+- **Kept apps**: keep the tray apps you use most on the menu bar. Their icons are live, show a red dot when something is waiting, and answer clicks, double clicks and right-clicks exactly as in the tray.
+
+The **island** style groups menus and status icons into separate capsules. **Light** and **dark** use Windows acrylic. **Transparent** adjusts the text colour to the desktop behind it. **Follow system** switches between light and dark modes with Windows.
+
+### Spotlight
+
+<p align="center">
+  <img src="docs/images/readme/spotlight.jpg" alt="Spotlight searching for 预算 (budget): the top hit a spreadsheet on drive D, then folders on drives D and E and documents from several places; the pointer on a document, a show-in-folder button at the end of its row" width="100%">
+</p>
+
+Press Alt + Space (or Ctrl + Space, or no shortcut at all) or click the magnifier on the menu bar, and a field of glass appears near the top of the display under the pointer, as Spotlight does on macOS. Results come as you type, the glass growing down to hold them.
+
+- **Everything in one place**: the results come in sections (top hit, applications, system settings, folders, documents), and a last row carries the same words on to File Explorer's search. Apps, Windows settings and tools come from the same catalog as the start menu, pinyin initials included.
+- **Sums and conversions**: type a sum or a unit (`12*(3+4)`, `5 km`, `72 F to C`, `1.5 GB in MB`) and the answer comes first; Enter copies it.
+- **Narrowing down**: the three round buttons at the field's end (or Ctrl + 1/2/3, Tab) keep the search to apps, files or settings.
+- **Keyboard first**: the arrows pick a row, Enter opens it, Ctrl + Enter shows it in its folder, Esc clears the field and then closes. With the pointer on a row, a button at its end shows the item in File Explorer; anywhere else on the row still opens it.
+
+<p align="center">
+  <img src="docs/images/readme/spotlight-answers.jpg" alt="Left, a sum typed in and answered, 2208; right, 5 km turned into 3.10686 miles and 10 里, the picked row copied with Enter" width="100%">
+</p>
+
+#### File search engine
+
+In Settings → Spotlight, choose Automatic, Arke, Everything, Windows Search or Off. Automatic sends a file query to the first available provider in that order. Only unavailability triggers fallback. A manual choice never switches providers. Off keeps apps, settings, calculations and conversions. Vitro builds no file index. The search box and shortcuts stay the same.
+
+- [Arke](https://github.com/Koimsurai/Arke/blob/v0.13.1/docs/integration.md) uses its own filename index. Open Arke, enable This PC search in its Settings → Search and wait for indexing to finish. Windows Search can stay off. Vitro does not create the index or start a service.
+- [Everything](https://www.voidtools.com/support/everything/sdk/ipc/) needs a running default instance with IPC enabled. Lite lacks IPC.
+- [Windows Search](https://learn.microsoft.com/en-us/windows/win32/search/-search-sql-windowssearch-entry) matches filenames in indexed locations, including * and ? wildcards. Coverage, filters and ranking vary by engine.
+
+Press Ctrl + comma in Spotlight or Ctrl + 2 in an empty search field to switch engines. In Automatic or Windows Search mode, a stopped service has a separate “Enable Windows Search…” action. Only administrator approval and confirmation start it. A disabled service changes to Manual startup and continues running when Vitro exits.
+
+If you used Enhanced Search, turn it off in the old version before upgrading to remove its legacy service. This release does not manage a previous installation. Run the opt-in probe with "vitro_unit_tests.exe --gtest_also_run_disabled_tests --gtest_filter=FileSearchTest.DISABLED_LiveLatency" to measure the running providers. Source 0 means unavailable.
+
+### Start menu
+
+<p align="center">
+  <img src="docs/images/readme/vitro-start.png" alt="Start menu preview with an app grid and a status bar" width="100%">
+</p>
+
+Opened from the Windows logo at the left of the bar, or optionally the Windows key, at the left or in the middle of the screen. The menu is a few separate pieces of glass: a panel with the search box and the app tiles, and below it a capsule shaped like the bar with your account, network, volume, battery, the tray and power; power's choices (shut down, restart, sleep and so on) open in another piece of glass beside it.
+
+- **Tiles**: at first, the apps pinned to the Windows start menu (on Windows 10 with its tile groups). Drag them to another place or another page, or onto another app to make a folder. A folder opens in a small card where it takes a name and gives apps back, and it can be removed from Start together with its apps. The sync button beside the search box brings in what is pinned in Windows and the folders of All apps at any time, and the tiles can be restored to the Windows pins.
+- **Size**: drag the grip at the panel's top right corner through four sizes (small, medium, large, huge: `small`/`medium`/`large`/`xlarge`); the pieces of glass spring to the new size. The icon size can be set on its own.
+- **Names and icons**: hover a long name to see it in full, rename an app from its right-click menu; an app without an icon shows its initial.
+- **Search**: just start typing to search apps, folders, Windows settings, and system tools. No need to click the search box first; an input method's composition shows right in the box, and pinyin initials work too (wx finds 微信). They come from Windows' own lists, with Windows' own names and icons: the Settings pages it opens by a public link, every Control Panel item, every Windows Tools entry, and places such as This PC, Recycle Bin and Downloads; individual switches inside a page are not listed. Search for environment variables, Bluetooth, proxy, firewall, services, Recycle Bin and more, then open the matching page; they can be pinned to Start too. Settings results stay out of All apps, which lists applications A to Z with a letter index to jump through.
+- **Right-click**: run an app as administrator, open its file location, or hide an app you do not want to see. The settings can leave the tray or status buttons out of the capsule.
+
+### Launchpad
+
+<p align="center">
+  <img src="docs/images/readme/vitro-launchpad.png" alt="Launchpad preview with a search field and a grid of apps" width="100%">
+</p>
+
+To use Launchpad as your only app launcher on the bar, hide Start in Settings and keep Launchpad visible. Right-click Launchpad for the system tools previously available on Start. If Vitro already handles the Windows key, tapping it now toggles Launchpad.
+
+Use the dots at the top to switch pages. Choose **System** beside the search field at the bottom or press F10 for your account, Control centre, system tray, settings and power options. Control centre and tray visibility follow your Start menu preferences. Press Esc to return to Launchpad. Search also finds Windows settings and tools without adding them to your grid or app picker.
+
+Launchpad lists every app, page by page, in one large pane of glass: the apps you installed first, and Windows' own apps in a System apps folder at the end (Settings stays outside). This PC, Recycle Bin, Network and Control Panel are there too.
+
+- Above the app grid sits a row of sections: All, Productivity, Development, Internet, Communication, Media & Games and Utilities. Apps are sorted into them automatically; add or rename sections, and drop an app on a section to put it there.
+- Portable apps that never show up in the start menu can be added to Launchpad by hand.
+- Turn the pages with the wheel, a touchpad swipe, a drag or the arrow keys; they glide on a spring.
+- Just start typing to search; the grid narrows with every letter.
+- Hold and drag an app to rearrange; a right-click shows the same menu as on the bar.
+- Show it as a window or across the whole screen, in the bar's glass or a darker tint.
+
+### File Stacks
+
+<p align="center">
+  <img src="docs/images/readme/stacks.jpg" alt="File Stacks: folders fanned out along an arc, each name on a tilted capsule of glass" width="100%">
+</p>
+
+Put the folders and files you use most on the bar: a stack entry left of the tray. Click it and they fly out of the entry one after another and fan out along an arc, each name on a capsule of glass tilted with the arc; click one to open it (an Explorer window already on it comes forward), or middle-click for a new window. Prefer things tidy? Show them as a column instead. Add folders in Settings, or pick from common ones such as Downloads and Documents.
+
+### Now playing
+
+<p align="center">
+  <img src="docs/images/readme/now-playing.jpg" alt="Now playing: the bars on the taskbar and the player card" width="100%">
+</p>
+
+When music or video plays, five bars move with the sound next to the status ring. Click to see artwork, the title, the artist and available controls. Scroll over the bars to adjust the volume. QQ Music and NetEase Cloud Music use only Windows media sessions. You can drag the progress bar when the player reports support for seeking. Choose which players to show in Settings.
+
+### Status ring and control centre
+
+<p align="center">
+  <img src="docs/images/readme/ring.jpg" alt="The status ring: charging, adjusting the volume, adjusting the brightness" width="100%">
+</p>
+
+Instead of a row of battery, network and volume icons, the right of the bar has a single ring. The outer ring is the battery, with a bolt in its gap while charging; the centre is Wi‑Fi. When you change the volume or brightness, the ring turns into that level and goes back to battery and Wi‑Fi 1.5 seconds later. Scroll over the ring to change the volume. If you prefer the Windows look, switch to network, volume and battery icons side by side.
+
+<p align="center">
+  <img src="docs/images/readme/control-center.jpg" alt="The control centre: Wi‑Fi and Bluetooth at the top left, battery and casting at the top right; below them two rows of modules arranged by hand: a Stage Manager tile with round Dark mode and Do Not Disturb buttons, then round Settings and Screenshot buttons with a Hide desktop icons tile, the ones turned on lit whole; then display brightness and sound, each its own piece of glass" width="100%">
+</p>
+
+Click the ring for the control centre: Wi‑Fi, Bluetooth, battery, casting, Stage Manager, display brightness, sound and output device, and a volume for each app. Expand a Wi‑Fi network inline to enter a password and connect, or disconnect and forget saved networks (enterprise login networks hand off to Windows); connect or disconnect headphones and speakers right in Bluetooth; adjust brightness per monitor across multiple displays (via DDC/CI for external monitors, noting any unsupported ones). Do Not Disturb, dark mode, energy saver, mobile hotspot, airplane mode, Hide Desktop Icons, plus Screenshot, Screen Recording, Calculator and Settings shortcuts can be arranged row by row in Settings — pick a layout per row (full width, two tiles, one tile plus two round buttons, or four round buttons) and choose a module for each slot. Click the clock for a calendar with the Chinese lunar calendar and holidays.
+
+<p align="center">
+  <img src="docs/images/readme/vitro-notifications.png" alt="Notification preview above the taskbar and settings for each app" width="100%">
+</p>
+
+Real-time Windows notifications are optional. Verify the installer source and certificate SHA-256 fingerprint. With administrator approval, setup temporarily adds the self-signed public certificate to the machine's Trusted People store and removes this trust after registration. Windows controls notification access separately. Choose again on upgrade. Skipping or declining disables Windows cards while keeping other features available. Run setup again to opt in later.
+
+The listener uses Windows `NotificationChanged` events and tracks removals by ID without replaying history. Disabling all Windows sources stops the subscription. Badges alone do not start it.
+
+Click the bell for notifications: new ones stack up, and a click lays the stack out as a list. Hover a card and a close button appears at its top right.
+
+Under Notifications → Notification position in Settings, choose Follow taskbar (default) or any of the primary screen's four corners (top left, top right, bottom left, bottom right); in corner mode, new notifications slide in from the screen edge, existing ones shift smoothly to make room, long lists scroll, and the notification centre opens in that corner.
+
+### Desktop widgets
+
+<p align="center">
+  <img src="docs/images/readme/widgets.jpg" alt="Widgets on the desktop" width="100%">
+</p>
+
+Open **Widgets** in Settings to add a widget, then drag to move or resize it. Alongside the AI Account Book, choose from the digital clock, calendar, weather, system monitor, network, disks, notes, reminders, Bluetooth devices and Recycle Bin.
+
+With several displays, each display has widgets of its own: a display seen for the first time starts with a copy of the main display's widgets (contents included), and from then on each set is its own. Drag a widget to another display and it belongs there; a display that is unplugged keeps its widgets, and they come back with it. Settings can put them back on a single display.
+
+<p align="center">
+  <img src="docs/images/readme/widget-materials.jpg" alt="The widgets' three materials: like the taskbar, dusk and colour" width="100%">
+</p>
+
+Three materials: the clear glass **like the taskbar**; **dusk**, the same glass dimmed with all-white text; and **colour**, opaque faces in their own colours.
+
+### AI Account Book
+
+In Settings, open **Widgets** and add **AI Account Book**. Right-click the desktop widget and select **AI Account Book** to open the management window.
+
+- **Quotas.** See remaining usage and reset countdowns for Claude and Codex. Data refreshes with both animated and static icons.
+- **Account links.** Select an email entry in the password vault, choose **Manage links** and check both Claude and Codex. Removing one link keeps the other intact.
+- **Account status.** Record mailbox and platform bans separately. Existing sign-ins may still work after a mailbox ban. The book uses the expiry date and verification options to flag access risks without marking either platform as banned.
+
+![Claude and Codex quotas, reset times and login warnings for sample accounts](docs/images/readme/vitro-accounts.png)
+
+<details>
+<summary>See the password vault and ban records for the sample accounts</summary>
+
+![A sample mailbox linked to a banned Claude account and an available Codex account](docs/images/readme/vitro-account-book.png)
+
+![Ban records showing separate states for the mailbox, Claude and Codex](docs/images/readme/vitro-archive.png)
+
+</details>
+
+> **Local data.** The account book and vault use an unencrypted database at `%LOCALAPPDATA%\Vitro\accounts.sqlite3`. Migration keeps the old `accounts.json` file. Subsequent changes go to SQLite only. Use the built-in encrypted export for backups. Keep account files, backups and screenshots of real accounts off GitHub.
+
+### Stage Manager
+
+<p align="center">
+  <img src="docs/images/readme/stage.jpg" alt="Stage Manager: Calendar in the middle, Mail, Photos and Terminal standing in a column at the left; Photos turns to face the pointer and grows a little" width="100%">
+</p>
+
+The app you are using stays in the middle of the screen; the others move to one side, their windows standing at an angle in a column, one card per window, even for several windows of one app. Hover one and it turns to face you; click to bring it to the front, or Shift-click to group apps together. When there are more windows than the column holds, scroll the strip and the cards glide on a spring. The side can always show (a window over it moves aside when it comes to the front; a maximized window sends it away until the pointer reaches the screen's edge), or slide out only when the pointer reaches the screen's edge. With “minimize windows to Stage Manager” on, minimizing the app in front sends its window's picture flying into the side instead of down to the taskbar. The Windows Snipping Tool is left out of Stage Manager by default, so its overlay and pause/stop controls stay on screen while recording; add other apps in Settings. Turning Stage Manager off or quitting Vitro puts every window back.
+
+With several displays, each one can have a strip and windows of its own; displays side by side can keep their strips on the outer edges.
+
+<p align="center">
+  <img src="docs/images/readme/stage-group.jpg" alt="Notes dragged onto the Mail card, which lights up with a blue outline" width="100%">
+</p>
+
+**Drop onto a card to group**: drag a window over a card in the strip and the card lights up with a blue outline; let go and the card's windows fly back to the stage, grouped with it.
+
+<p align="center">
+  <img src="docs/images/readme/stage-close.jpg" alt="The pointer on the Calendar card, a close button at its top right" width="100%">
+</p>
+
+**Close from the corner**: hover a card and a close button appears at its top right; click it to close that card's windows (apps still ask to save). It can be turned off in Settings.
+
+<p align="center">
+  <img src="docs/images/readme/stage-fade.jpg" alt="The first and last cards in the strip blur and fade away" width="100%">
+</p>
+
+**Fading ends**: when there are more windows than the strip holds, the first and last cards blur more and more along their own perspective and fade away, so you can tell there is more without a scrollbar; scroll to reach it.
+
+More strip controls:
+
+- **Scrolling**: a vertical or horizontal wheel or touchpad scroll cycles through the whole strip, wrapping at either end. Fine touchpad steps add up to one card; scrolling never brings a window to the front.
+- **See grouped apps**  A dot marks each running app. Apps in the same group share a dot color. Hover to see member icons and names, or right-click another app and choose “Show with Chrome and WeChat” to join them. The sidebar shows up to three app icons and a count of additional apps.
+
+## Getting started
+
+Installations and upgrades require interactive review of the [User Agreement](tools/installer/user-agreement.en.txt) ([中文](tools/installer/user-agreement.txt)) and [Privacy Policy](tools/installer/privacy-policy.en.txt) ([中文](tools/installer/privacy-policy.txt)). Copies are saved in the installation folder and are also accessible from Settings → About. Silent installation is disabled.
+
+1. Download and run `Vitro-<version>-win-x64-Setup.exe` from [Releases](https://github.com/shiyi-0x7f/vitro-desktop/releases). For older development builds, export a snapshot and a separate encrypted account backup first. See the [migration guide](docs/UPGRADE-MIGRATION.md).
+2. Install for your Windows account and open **Vitro Desktop** from Start. Run a newer installer to upgrade. Uninstall via Installed apps in Windows Settings.
+   Open Settings → About → Software update to see the latest version and release notes. Choose View update to select a download source or visit the official website. Install the update manually. You can disable automatic checks on the same page.
+3. Double-click Vitro's tray icon, or right-click it and choose 外观设置… (Appearance settings…), to open the settings: material, size, pinned apps, notifications, widgets and the four modules' switches. Find creator profiles and the original project on the About page.
+4. Right-click the tray icon and choose 退出Vitro桌面 (Quit Vitro) to exit completely. Settings are kept in `%LOCALAPPDATA%\Vitro`.
+
+Requirements: Windows 10 19041 or later; Windows 11 recommended.
+
+### Before running
+
+The installer and main executable are not signed by a publicly trusted publisher. Check the source and compare the archive with the SHA-256 checksum supplied by the distributor. If Windows blocks the app, keep your security settings in place and contact the maintainer or your device administrator.
+
+## Status
+
+- **Ready for daily use**: taskbar, menu bar, start menu, Launchpad, Spotlight, File Stacks, Now playing, control centre, calendar, tray, notifications, desktop widgets, Stage Manager, settings.
+- Experimental features include Windows notifications shown as Vitro cards and Feishu message previews.
+- **Known limits**: recorders and remote-control apps that use DXGI desktop duplication (UU Remote, ToDesk, Sunlogin) do not see Vitro unless Remote control compatibility is on under System (the glass then shows the wallpaper); on laptops with two GPUs, Vitro needs one restart after its first run.
+
+## Building
+
+Needs the .NET 10 SDK and Visual Studio or the Build Tools with the C++ workload and the Windows SDK (CMake 3.25+).
+
+```powershell
+./tools/build.ps1 -Ninja  # Requires Inno Setup 6, writes dist/Vitro-<version>-win-x64-Setup.exe
+```
+
+The core is C++20 (Win32, Direct3D 11, DirectComposition); the settings app is WinUI 3. The design specification is in [docs/DESIGN.md](docs/DESIGN.md).
+
+## Contributing
+
+Target [pull requests](https://github.com/shiyi-0x7f/vitro-desktop/pulls) at `shiyi-0x7f/vitro-desktop:main`. Describe the change, reproduction steps and test results in English or Chinese. See the [contributing guide](CONTRIBUTING.md) and [PR template](.github/pull_request_template.md).
+
+## Maintainer and credits
+
+Vitro Desktop is independently maintained by [拾壹0x7f](https://github.com/shiyi-0x7f). Find 拾壹0x7f on [Bilibili](https://space.bilibili.com/19276680), [Douyin](https://www.douyin.com/user/MS4wLjABAAAAIAlYkaxIah9plO-YnMgDUq2Vp3kgEMZ-jtJnLV72BeU) and [RedNote](https://www.xiaohongshu.com/user/profile/5c36e1740000000005002c77), or follow 拾壹0x7f on WeChat.
+
+Thank you to [wynter-yaxley and the Atrium Desktop contributors](https://github.com/wynter-yaxley/atrium-desktop) for the original project. See the [acknowledgments](ACKNOWLEDGMENTS.md).
+
+![About Vitro Desktop, with links to the maintainer and the original project](docs/images/readme/vitro-about.png)
+
+## License
+
+Vitro Desktop is dual-licensed under **[GNU AGPL-3.0](LICENSE) and a commercial license**.
+
+- **AGPL-3.0**: free to use, modify and distribute, including commercially, provided that any modified version or work based on it that you distribute, or make available to others over a network, publishes its complete source code under AGPL-3.0.
+- **Commercial license**: for closed-source use, bundling with a proprietary product, or any use where you do not want to publish your source, contact the author through the WeChat official account 拾壹0x7f.
+
+Portions from Atrium Desktop remain under their MIT License; see [Acknowledgments](ACKNOWLEDGMENTS.md). Visually inspired by Apple's Liquid Glass; this project is not affiliated with Apple or Microsoft.
+
+<sub>The Vitro Desktop screenshots show the Chinese interface with sample data. The remaining illustrations come from Atrium Desktop and use its original dimensions and material settings. Notifications are fictional.</sub>

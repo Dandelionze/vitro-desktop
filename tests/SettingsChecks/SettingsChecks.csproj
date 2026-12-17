@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../settings/Vitro.Settings/SccFeedback.cs" Link="SccFeedback.cs" />
+    <Compile Include="../../settings/Vitro.Settings/AccountsClient.cs" Link="AccountsClient.cs" />
+    <Compile Include="../../settings/Vitro.Settings/AppLog.cs" Link="AppLog.cs" />
+    <Compile Include="../../settings/Vitro.Settings/BarSettings.cs" Link="BarSettings.cs" />
+    <Compile Include="../../settings/Vitro.Settings/BarSettings.Json.cs" Link="BarSettings.Json.cs" />
+    <Compile Include="../../settings/Vitro.Settings/BarSettings.g.cs" Link="BarSettings.g.cs" />
+    <Compile Include="../../settings/Vitro.Settings/WidgetKinds.g.cs" Link="WidgetKinds.g.cs" />
+    <Compile Include="../../settings/Vitro.Settings/BitsTransfer.cs" Link="BitsTransfer.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ControlRows.cs" Link="ControlRows.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ProductIdentity.g.cs" Link="ProductIdentity.g.cs" />
+    <Compile Include="../../settings/Vitro.Settings/CoreClient.cs" Link="CoreClient.cs" />
+    <Compile Include="../../settings/Vitro.Settings/DesktopDisplay.cs" Link="DesktopDisplay.cs" />
+    <Compile Include="../../settings/Vitro.Settings/GameFinder.Parsers.cs" Link="GameFinder.Parsers.cs" />
+    <Compile Include="../../settings/Vitro.Settings/LocalizationValidation.cs" Link="LocalizationValidation.cs" />
+    <Compile Include="../../settings/Vitro.Settings/NativeFileDialog.cs" Link="NativeFileDialog.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ReleaseInfo.cs" Link="ReleaseInfo.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ReleaseInstaller.cs" Link="ReleaseInstaller.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ReleaseValidation.cs" Link="ReleaseValidation.cs" />
+    <Compile Include="../../settings/Vitro.Settings/SettingsSession.cs" Link="SettingsSession.cs" />
+    <Compile Include="../../settings/Vitro.Settings/ShellIcons.cs" Link="ShellIcons.cs" />
+    <Compile Include="../../settings/Vitro.Settings/SnapshotArchive.cs" Link="SnapshotArchive.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MessageFormat" Version="8.0.0" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Vitro.Settings.SnapshotsSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="OnLoaded">
+
+    <StackPanel>
+        <TextBlock Text="Snapshots" Style="{StaticResource SectionStyle}" />
+        <StackPanel Spacing="12">
+            <Border Style="{StaticResource TileStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="Take a snapshot" Style="{StaticResource RowTitleStyle}" />
+                        <TextBlock Style="{StaticResource RowNoteStyle}"
+                                   Text="Keeps your settings, widgets, fences, Launchpad and Start menu as they are now, to restore later." />
+                    </StackPanel>
+                    <Button x:Name="ImportButton" Grid.Column="1" VerticalAlignment="Center" Content="Import…" Click="OnImportClicked" />
+                    <Button x:Name="TakeButton" Grid.Column="2" VerticalAlignment="Center" MinWidth="120" Content="Take Snapshot"
+                            Style="{StaticResource AccentButtonStyle}" Click="OnTakeClicked" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource TileStyle}">
+                <StackPanel>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource RowNoteStyle}" Text="No snapshots yet." />
+                    <StackPanel x:Name="ListPanel" Spacing="4" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <TextBlock x:Name="StatusText" Style="{StaticResource FootnoteStyle}" Margin="16,8,16,0" IsTextSelectionEnabled="True"
+                   TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Assertive" />
+        <TextBlock Style="{StaticResource FootnoteStyle}" Margin="16,8,16,0"
+                   Text="Restoring keeps Vitro running. What you have before restoring is kept as an automatic snapshot; the newest 10 automatic snapshots are kept." />
+    </StackPanel>
+</UserControl>

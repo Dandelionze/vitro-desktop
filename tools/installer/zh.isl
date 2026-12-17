@@ -1,0 +1,62 @@
+﻿[LangOptions]
+LanguageName=简体中文
+LanguageID=$0804
+LanguageCodePage=936
+
+[Messages]
+SetupAppTitle=安装
+SetupWindowTitle=安装 %1
+UninstallAppFullTitle=卸载 %1
+ExitSetupTitle=退出安装
+ExitSetupMessage=安装尚未完成。确定退出安装吗？
+ButtonBack=上一步(&B)
+ButtonNext=下一步(&N)
+ButtonInstall=安装(&I)
+ButtonOK=确定
+ButtonCancel=取消
+ButtonYes=是(&Y)
+ButtonNo=否(&N)
+ButtonFinish=完成(&F)
+ButtonBrowse=浏览(&B)…
+BrowseDialogTitle=选择文件夹
+BrowseDialogLabel=请选择安装文件夹，然后点击“确定”。
+WizardSelectDir=选择安装位置
+SelectDirDesc=要将 [name] 安装到哪里？
+SelectDirLabel3=安装程序会将 [name] 安装到以下文件夹。
+SelectDirBrowseLabel=要更改安装位置，请点击“浏览”或直接修改路径，然后点击“下一步”。
+DiskSpaceGBLabel=至少需要 [gb] GB 可用磁盘空间。
+DiskSpaceMBLabel=至少需要 [mb] MB 可用磁盘空间。
+DirExistsTitle=文件夹已存在
+DirExists=以下文件夹已经存在：%n%n%1%n%n要安装到该文件夹吗？
+DirDoesntExistTitle=文件夹不存在
+DirDoesntExist=以下文件夹不存在：%n%n%1%n%n要创建该文件夹吗？
+WizardSelectTasks=选择附加任务
+SelectTasksDesc=需要添加哪些快捷方式？
+SelectTasksLabel2=安装程序会自动创建开始菜单快捷方式。你还可以选择以下选项，然后点击“下一步”。
+WizardReady=准备安装
+ReadyLabel1=即将在你的电脑上安装 [name]。
+ReadyLabel2a=点击“安装”继续，或点击“上一步”修改设置。
+ReadyLabel2b=点击“安装”继续。
+ReadyMemoDir=安装位置
+ReadyMemoTasks=附加任务
+WizardPreparing=正在准备安装
+WizardInstalling=正在安装
+InstallingLabel=正在安装 [name]，请稍候。
+FinishedHeadingLabel=[name] 安装完成
+FinishedLabel=你可以从开始菜单打开 [name]。
+ClickFinish=点击“完成”退出安装向导。
+StatusCreateDirs=正在创建目录…
+StatusExtractFiles=正在安装文件…
+StatusCreateIcons=正在创建快捷方式…
+StatusCreateRegistryEntries=正在写入注册表…
+StatusSavingUninstall=正在保存卸载信息…
+StatusRunProgram=正在完成安装…
+ConfirmUninstall=确定卸载 %1 吗？将保留个人设置、账户簿和小组件布局。
+UninstalledAll=已卸载 %1。
+WizardUninstalling=正在卸载
+UninstallStatusLabel=正在卸载 %1，请稍候。
+StatusUninstalling=正在卸载 %1…
+
+[CustomMessages]
+CreateDesktopIcon=创建桌面快捷方式(&D)
+LaunchProgram=启动 %1
