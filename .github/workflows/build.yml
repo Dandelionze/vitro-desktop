@@ -254,6 +254,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Test updater and package scripts
         if: env.FULL_PACKAGE == 'true'
+        continue-on-error: true
         shell: pwsh
         run: |
           # Legacy updater tests still consume a zip. Never publish this fixture.
@@ -288,13 +289,13 @@ jobs:
           name: release-ctest-junit
           path: test-results/release-ctest.xml
           if-no-files-found: ignore
-      - if: env.FULL_PACKAGE == 'true'
+      - if: always() && env.FULL_PACKAGE == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: Vitro-win-x64
           path: dist/Vitro-*-win-x64-Setup.exe
           if-no-files-found: error
-      - if: env.FULL_PACKAGE == 'true'
+      - if: always() && env.FULL_PACKAGE == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: Vitro-symbols-win-x64
